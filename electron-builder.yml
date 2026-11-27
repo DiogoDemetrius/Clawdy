@@ -1,0 +1,48 @@
+# Configuração do empacotamento (electron-builder).
+appId: com.clawdy.app
+productName: Clawdy
+copyright: Clawdy
+directories:
+  output: dist
+  buildResources: build
+
+files:
+  - src/**/*
+  - package.json
+  # O koffi traz binários de todas as plataformas: mantemos só Windows x64/arm64 e Linux x64.
+  - "!node_modules/koffi/build/koffi/{darwin_*,freebsd_*,openbsd_*,musl_*,linux_arm*,linux_ia32,linux_loong64,linux_riscv64d,win32_ia32}/**"
+  - "!node_modules/koffi/{src,doc,vendor}/**"
+
+# Binários nativos (.node) precisam ficar fora do app.asar.
+asarUnpack:
+  - node_modules/koffi/**
+
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  icon: build/icon.png
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Clawdy
+  runAfterFinish: true
+  artifactName: Clawdy-Setup-${version}.${ext}
+  installerLanguages: [pt_BR]
+  language: "1046"
+
+linux:
+  syncDesktopName: true
+  target: [AppImage, deb]
+  category: Utility
+  icon: build/icon.png
+  maintainer: Clawdy
+  synopsis: Mascote que avisa e-mails do Gmail e dá dicas do Claude
+  artifactName: Clawdy-${version}.${ext}
+
+deb:
+  depends: [x11-utils, libnotify4, libxtst6, libnss3]

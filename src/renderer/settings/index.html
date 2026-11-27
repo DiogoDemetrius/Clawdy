@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:" />
+  <title>Clawdy — Configurações</title>
+  <link rel="stylesheet" href="settings.css" />
+</head>
+<body>
+  <header>
+    <img src="../../assets/icon.png" alt="" width="40" height="40" />
+    <div>
+      <h1>Configurações do Clawdy</h1>
+      <p class="muted" id="version"></p>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= Gmail ================= -->
+    <section>
+      <h2>📧 Gmail</h2>
+      <div class="row">
+        <span class="label">Conta</span>
+        <span id="gmailStatus" class="value">—</span>
+      </div>
+      <div class="buttons">
+        <button id="btnImport">1. Importar client_secret.json</button>
+        <button id="btnConnect" class="primary">2. Conectar com Google</button>
+        <button id="btnDisconnect" class="danger">Desconectar</button>
+        <button id="btnCheck">Verificar agora</button>
+      </div>
+      <p id="gmailMsg" class="msg" role="status"></p>
+
+      <label class="row">
+        <span class="label">Verificar a cada</span>
+        <span><input id="interval" type="number" min="1" max="60" step="1" /> minuto(s)</span>
+      </label>
+      <label class="row">
+        <span class="label">Pausar notificações</span>
+        <input id="paused" type="checkbox" />
+      </label>
+      <p class="hint">Olha só a Caixa de Entrada, categoria Principal, e-mails não lidos.</p>
+    </section>
+
+    <!-- ================= Dicas ================= -->
+    <section>
+      <h2>💡 Dicas do Claude</h2>
+      <fieldset>
+        <legend class="label">Modo da dica</legend>
+        <label class="radio"><input type="radio" name="mode" value="A" />
+          <span><b>A: Dica no balão</b><br /><span class="muted">Usa o Claude Code com a sua assinatura Pro/Max e mostra 3 dicas no balão.</span></span></label>
+        <label class="radio"><input type="radio" name="mode" value="B" />
+          <span><b>B: Só montar o prompt</b><br /><span class="muted">Não consome nada: copia o prompt e abre o claude.ai.</span></span></label>
+      </fieldset>
+
+      <label class="row">
+        <span class="label">Enviar captura da janela</span>
+        <input id="capture" type="checkbox" />
+      </label>
+      <p class="hint">No Modo A o print é temporário e apagado logo depois. No Modo B ele é salvo em Imagens/Clawdy para você anexar.</p>
+
+      <div class="row col">
+        <span class="label">Claude Code</span>
+        <code id="claudePath">detectando…</code>
+        <span id="claudeStatus" class="muted"></span>
+      </div>
+      <div class="buttons">
+        <button id="btnAuto">Auto-detectar</button>
+        <button id="btnChoose">Escolher manualmente…</button>
+      </div>
+    </section>
+
+    <!-- ================= Sistema ================= -->
+    <section>
+      <h2>⚙️ Sistema</h2>
+      <label class="row">
+        <span class="label">Iniciar com o sistema</span>
+        <input id="autostart" type="checkbox" />
+      </label>
+      <label class="row">
+        <span class="label">Atalho mostrar/esconder</span>
+        <input id="shortcut" type="text" spellcheck="false" />
+      </label>
+      <p id="shortcutMsg" class="msg" role="status"></p>
+      <p class="hint">Exemplos: CommandOrControl+Alt+C, Ctrl+Shift+Space, Alt+F9.</p>
+    </section>
+
+    <!-- ================= Uso ================= -->
+    <section>
+      <h2>📊 Dicas geradas neste mês <span id="month" class="muted"></span></h2>
+      <div class="stats">
+        <div><span id="usageA" class="big">0</span><span class="muted">Modo A (Claude Code)</span></div>
+        <div><span id="usageB" class="big">0</span><span class="muted">Modo B (só prompt)</span></div>
+      </div>
+    </section>
+  </main>
+  <script src="settings.js"></script>
+</body>
+</html>

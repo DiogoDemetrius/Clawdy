@@ -1,0 +1,34 @@
+# Gera o instalador do Windows (.exe) e os pacotes Linux na nuvem do GitHub.
+# Rode em: aba "Actions" do repositório > "Build Clawdy" > "Run workflow".
+name: Build Clawdy
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npx install-electron
+      - name: Instalador Windows
+        if: runner.os == 'Windows'
+        run: npm run dist:win
+      - name: Pacotes Linux
+        if: runner.os == 'Linux'
+        run: npm run dist:linux
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clawdy-${{ runner.os }}
+          path: |
+            dist/*.exe
+            dist/*.AppImage
+            dist/*.deb

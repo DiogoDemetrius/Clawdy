@@ -1,0 +1,36 @@
+{
+  "name": "clawdy",
+  "productName": "Clawdy",
+  "version": "1.0.0",
+  "description": "Mascote de mesa que avisa e-mails do Gmail e dá dicas de uso do Claude.",
+  "main": "src/main/main.js",
+  "type": "module",
+  "author": "Clawdy",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "dist:win": "electron-builder --win nsis",
+    "dist:linux": "electron-builder --linux AppImage deb",
+    "dist": "electron-builder",
+    "dist:win:zip": "electron-builder --win zip -c.win.signAndEditExecutable=false -c.win.artifactName=Clawdy-${version}-win-x64-portatil.${ext}",
+    "icons": "electron scripts/make-icons.cjs"
+  },
+  "dependencies": {
+    "@googleapis/gmail": "^22.1.0",
+    "electron-store": "^12.0.0",
+    "google-auth-library": "^11.3.4",
+    "koffi": "^2.16.4"
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  },
+  "allowScripts": {
+    "electron-winstaller": false,
+    "koffi": false
+  },
+  "homepage": "http://localhost/clawdy",
+  "desktopName": "clawdy.desktop"
+}

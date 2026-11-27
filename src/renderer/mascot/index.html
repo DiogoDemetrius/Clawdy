@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'" />
+  <title>Clawdy</title>
+  <link rel="stylesheet" href="mascot.css" />
+</head>
+<body>
+  <!-- Clawdy: um caranguejinho de argila terracota, personagem original. -->
+  <div id="stage" class="idle" title="Clique para dicas do Claude · arraste para mover · botão direito para o menu">
+    <svg id="clawdy" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Clawdy">
+      <defs>
+        <!-- "Boca" das garras: recorta uma fatia do círculo -->
+        <mask id="clawL"><rect width="120" height="120" fill="#fff"/><polygon points="16,56 2,40 14,38" fill="#000"/></mask>
+        <mask id="clawR"><rect width="120" height="120" fill="#fff"/><polygon points="104,56 118,40 106,38" fill="#000"/></mask>
+      </defs>
+
+      <ellipse class="shadow" cx="60" cy="113" rx="28" ry="4" />
+
+      <g class="character">
+        <!-- perninhas -->
+        <g class="legs">
+          <path d="M42 95 L35 106" /><path d="M52 99 L48 110" />
+          <path d="M68 99 L72 110" /><path d="M78 95 L85 106" />
+        </g>
+
+        <!-- braço + garra esquerda -->
+        <g class="arm arm-left">
+          <path class="arm-line" d="M32 82 Q18 78 16 64" />
+          <circle class="claw" cx="16" cy="56" r="11" mask="url(#clawL)" />
+        </g>
+        <!-- braço + garra direita -->
+        <g class="arm arm-right">
+          <path class="arm-line" d="M88 82 Q102 78 104 64" />
+          <circle class="claw" cx="104" cy="56" r="11" mask="url(#clawR)" />
+        </g>
+
+        <!-- hastes dos olhos -->
+        <path class="stalk" d="M51 62 L46 44" />
+        <path class="stalk" d="M69 62 L74 44" />
+
+        <!-- corpo -->
+        <ellipse class="body" cx="60" cy="80" rx="35" ry="24" />
+        <ellipse class="belly" cx="60" cy="87" rx="21" ry="12" />
+        <ellipse class="shine" cx="46" cy="68" rx="8" ry="3.5" />
+
+        <!-- olhos -->
+        <g class="eye">
+          <circle class="eye-white" cx="45" cy="36" r="10" />
+          <g class="pupil"><circle cx="46" cy="38" r="4.6" class="pupil-dot" /><circle cx="44.4" cy="36.2" r="1.6" class="glint" /></g>
+          <ellipse class="lid" cx="45" cy="36" rx="11" ry="11" />
+        </g>
+        <g class="eye">
+          <circle class="eye-white" cx="75" cy="36" r="10" />
+          <g class="pupil"><circle cx="74" cy="38" r="4.6" class="pupil-dot" /><circle cx="72.4" cy="36.2" r="1.6" class="glint" /></g>
+          <ellipse class="lid" cx="75" cy="36" rx="11" ry="11" />
+        </g>
+
+        <!-- bochechas e boca -->
+        <ellipse class="cheek" cx="42" cy="84" rx="5" ry="3" />
+        <ellipse class="cheek" cx="78" cy="84" rx="5" ry="3" />
+        <path class="mouth" d="M53 84 Q60 90 67 84" />
+        <ellipse class="mouth-o" cx="60" cy="87" rx="3.2" ry="3.8" />
+      </g>
+
+      <!-- "!" do alerta -->
+      <g class="badge">
+        <circle cx="101" cy="16" r="11" />
+        <text x="101" y="21.5" text-anchor="middle">!</text>
+      </g>
+
+      <!-- pontinhos do "pensando..." -->
+      <g class="dots">
+        <circle cx="47" cy="10" r="4" /><circle cx="60" cy="8" r="4" /><circle cx="73" cy="10" r="4" />
+      </g>
+
+      <!-- "zz" quando as notificações estão pausadas -->
+      <text class="zz" x="96" y="22">z<tspan dy="-6" font-size="9">z</tspan></text>
+    </svg>
+  </div>
+  <script src="mascot.js"></script>
+</body>
+</html>

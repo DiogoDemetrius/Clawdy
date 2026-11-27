@@ -1,0 +1,109 @@
+/* Cores do Clawdy (tons de laranja/terracota) */
+:root {
+  --terra: #d97757;
+  --terra-dark: #b4563a;
+  --terra-light: #eba184;
+  --ink: #3a1f14;
+  --cheek: #f49a83;
+  --cream: #fffaf6;
+  --gold: #ffc857;
+}
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  user-select: none;
+}
+
+#stage { width: 100%; height: 100%; cursor: grab; }
+#stage.dragging { cursor: grabbing; }
+svg { width: 100%; height: 100%; display: block; overflow: visible; }
+
+/* ---------- Partes ---------- */
+.shadow { fill: rgba(0, 0, 0, 0.16); transform-box: fill-box; transform-origin: center; }
+.legs path, .arm-line, .stalk { stroke-linecap: round; fill: none; }
+.legs path { stroke: var(--terra-dark); stroke-width: 5; }
+.arm-line { stroke: var(--terra-dark); stroke-width: 6; }
+.stalk { stroke: var(--terra); stroke-width: 6; }
+.claw { fill: var(--terra); stroke: var(--terra-dark); stroke-width: 1.5; }
+.body { fill: var(--terra); stroke: var(--terra-dark); stroke-width: 1.5; }
+.belly { fill: var(--terra-light); opacity: 0.55; }
+.shine { fill: #fff; opacity: 0.28; }
+.eye-white { fill: var(--cream); stroke: var(--terra-dark); stroke-width: 1.5; }
+.pupil-dot { fill: var(--ink); }
+.glint { fill: #fff; }
+.lid { fill: var(--terra); transform-box: fill-box; transform-origin: top; transform: scaleY(0); }
+.cheek { fill: var(--cheek); opacity: 0.75; }
+.mouth { stroke: var(--ink); stroke-width: 2.2; fill: none; stroke-linecap: round; }
+.mouth-o { fill: var(--ink); display: none; }
+
+.badge circle { fill: var(--gold); stroke: var(--terra-dark); stroke-width: 1.5; }
+.badge text { font: 800 16px system-ui, sans-serif; fill: var(--ink); }
+.badge { opacity: 0; transform-box: fill-box; transform-origin: center; }
+
+.dots circle { fill: var(--cream); stroke: var(--terra-dark); stroke-width: 1.5; opacity: 0; }
+.zz { font: 700 13px system-ui, sans-serif; fill: var(--terra-dark); opacity: 0; }
+
+/* Ponto de apoio das animações: os "pés" do personagem */
+.character { transform-box: view-box; transform-origin: 60px 108px; }
+.arm-left { transform-box: view-box; transform-origin: 32px 82px; }
+.arm-right { transform-box: view-box; transform-origin: 88px 82px; }
+.pupil { transition: transform 0.3s ease; }
+
+/* ---------- Parado: respirando e piscando ---------- */
+.idle .character { animation: breathe 3.2s ease-in-out infinite; }
+.lid { animation: blink 4.6s infinite; }
+@keyframes breathe {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.02, 1.045); }
+}
+@keyframes blink {
+  0%, 92%, 100% { transform: scaleY(0); }
+  95% { transform: scaleY(1); }
+}
+#stage:hover .character { filter: brightness(1.05); }
+
+/* ---------- Alerta: pulinhos, garras acenando e "!" ---------- */
+.alert .character { animation: hop 0.55s ease-in-out 5; }
+.alert .arm-left { animation: waveL 0.28s ease-in-out infinite alternate; }
+.alert .arm-right { animation: waveR 0.28s ease-in-out infinite alternate; }
+.alert .badge { animation: pop 0.35s ease-out forwards, wiggle 0.6s 0.35s ease-in-out infinite; }
+.alert .mouth { display: none; }
+.alert .mouth-o { display: block; }
+.alert .shadow { animation: shadowHop 0.55s ease-in-out 5; }
+@keyframes hop {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  15% { transform: translateY(0) scale(1.06, 0.92); }
+  50% { transform: translateY(-10px) scale(0.97, 1.04); }
+}
+@keyframes shadowHop { 50% { transform: scale(0.75); opacity: 0.6; } }
+@keyframes waveL { from { transform: rotate(8deg); } to { transform: rotate(-22deg); } }
+@keyframes waveR { from { transform: rotate(-8deg); } to { transform: rotate(22deg); } }
+@keyframes pop { from { opacity: 0; transform: scale(0.2); } to { opacity: 1; transform: scale(1); } }
+@keyframes wiggle { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(10deg); } }
+
+/* ---------- Pensando: olhar para cima, balançando, "..." ---------- */
+.thinking .character { animation: sway 2.4s ease-in-out infinite; }
+.thinking .pupil { transform: translate(2px, -3px); }
+.thinking .arm-right { animation: chin 1.2s ease-in-out infinite alternate; }
+.thinking .dots circle { animation: dot 1.2s ease-in-out infinite; }
+.thinking .dots circle:nth-child(2) { animation-delay: 0.2s; }
+.thinking .dots circle:nth-child(3) { animation-delay: 0.4s; }
+@keyframes sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes chin { from { transform: rotate(0); } to { transform: rotate(-12deg); } }
+@keyframes dot {
+  0%, 100% { opacity: 0.25; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-3px); }
+}
+
+/* ---------- Notificações pausadas: "zz" ---------- */
+.paused .zz { opacity: 1; animation: zz 2.5s ease-in-out infinite; }
+.paused.alert .zz, .paused.thinking .zz { opacity: 0; animation: none; }
+@keyframes zz { 0%, 100% { transform: translateY(0); opacity: 0.4; } 50% { transform: translateY(-3px); opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .character, .lid, .arm-left, .arm-right, .badge, .dots circle, .zz, .shadow { animation-duration: 0s !important; animation-iteration-count: 1 !important; }
+}
